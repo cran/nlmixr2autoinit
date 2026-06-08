@@ -13,6 +13,7 @@ sim_sens_2cmpt(
   sim_q = list(mode = c("auto", "manual"), values = NULL, auto.strategy = c("scaled",
     "fixed")),
   route = c("iv", "oral"),
+  ncores = 2,
   verbose = TRUE
 )
 }
@@ -51,6 +52,9 @@ sim_sens_2cmpt(
 
 \item{route}{Dosing route, either "iv" or "oral". Default is "iv".}
 
+\item{ncores}{Number of cores to use for parallelization, passed to
+\code{rxControl()}. Default is 2.}
+
 \item{verbose}{Logical (default = TRUE).
 Controls whether progress information is displayed during parameter sweeping.
 When TRUE, a dynamic progress bar is shown using the \code{progressr} package to
@@ -74,7 +78,7 @@ are computed for each simulation to assess parameter sensitivity.
 \examples{
 \donttest{
 out <- sim_sens_2cmpt(
-  dat = Bolus_2CPT[Bolus_2CPT$ID<50,],
+  dat = Bolus_2CPT[Bolus_2CPT$ID<6,],
   sim_cl = list(mode = "manual", values = 4),
   sim_vc = list(mode = "manual", values = 50),
   sim_vp = list(mode = "auto"),

@@ -102,6 +102,8 @@ metrics. <- function(pred.x,
 #' @param vd Volume of distribution.
 #' @param route A character string indicating the route of administration.
 #' Must be one of `"oral"`, `"infusion"`, or `"bolus"`. Defaults to `"bolus"`.
+#' @param ncores Number of cores to use for parallelization, passed to
+#'   \code{rxControl()}. Default is 2.
 #'
 #' @details
 #' Internally selects the appropriate one-compartment model fitting function, using
@@ -117,22 +119,20 @@ metrics. <- function(pred.x,
 #' @export
 #'
 #' @examples
-#'
 #' eval_perf_1cmpt(
-#'   dat = Oral_1CPT,
+#'   dat = pheno_sd,
 #'   est.method = "rxSolve",
-#'   ka = 1,
-#'   cl = 4,
-#'   vd = 70,
-#'   route = "oral"
+#'   cl = 0.006,
+#'   vd = 1,
+#'   route = "bolus"
 #' )
-#'
 eval_perf_1cmpt <- function(dat,
                             est.method = "rxSolve",
                             ka = NULL,
                             cl = NULL,
                             vd = NULL,
-                            route = c("bolus", "infusion", "oral")) {
+                            route = c("bolus", "infusion", "oral"),
+                            ncores = 2) {
   # safe check
   route <- tryCatch(
     match.arg(route, choices = c("bolus", "oral", "infusion")),
@@ -154,7 +154,7 @@ eval_perf_1cmpt <- function(dat,
   # Defensive checks
   if (any(is.na(c(cl, vd))) || cl <= 0 || vd <= 0 ||
       (route == "oral" && (is.na(ka) || ka <= 0))) {
-    return(rep(NA, 5))
+    return(rep(NA, 6))
   }
 
   model_func <- if (route == "oral")
@@ -174,13 +174,14 @@ eval_perf_1cmpt <- function(dat,
         NA,
       input.cl = cl,
       input.vd = vd,
-      input.add = 0
+      input.add = 0,
+      ncores = ncores
     )
   }, error = function(e)
     return(NULL))
 
   if (is.null(sim))
-    return(rep(NA, 5))
+    return(rep(NA, 6))
 
   obs <- dat[dat$EVID == 0, ]$DV
   pred <- sim$cp
@@ -219,6 +220,8 @@ eval_perf_1cmpt <- function(dat,
 #' @param nca_all_ka Numeric; ka estimated from naive pooled NCA using combined first- and repeated-dose data.
 #' @param nca_all_cl Numeric; clearance estimated from naive pooled NCA using combined first- and repeated-dose data.
 #' @param nca_all_vd Numeric; volume of distribution estimated from naive pooled NCA using combined first- and repeated-dose data.
+#' @param ncores Number of cores to use for parallelization, passed to
+#'   \code{rxControl()}. Default is 2.
 #' @param verbose Logical; if TRUE (default), displays a textual progress bar during model
 #'   evaluation using the 'progressr' package. Set to FALSE to run
 #'   silently without showing progress information, which is recommended for
@@ -226,14 +229,14 @@ eval_perf_1cmpt <- function(dat,
 #'
 #' @return A `data.frame` of unique parameter combinations with source labels and values.
 #' @examples
-#' dat <- Bolus_1CPT
+#' dat <- Oral_1CPT[Oral_1CPT$ID<11,]
 #' # Example parameter estimates from different methods
 #' sp_out_ka <- 1.2; sp_out_cl <- 3.5; sp_out_vd <- 50
 #' graph_out_ka <- 1.1; graph_out_cl <- 3.6; graph_out_vd <- 52
 #' nca_fd_ka <- 1.3; nca_fd_cl <- 3.4; nca_fd_vd <- 49
 #' nca_efd_ka <- NA;  nca_efd_cl <- NA;  nca_efd_vd <- NA
 #' nca_all_ka <- 1.25; nca_all_cl <- 3.55; nca_all_vd <- 51
-#' # Run hybrid evaluation (silent)
+#' # Run hybrid evaluation
 #'  hybrid_eval_perf_1cmpt(
 #'   route = "oral",
 #'   dat = dat,
@@ -263,6 +266,7 @@ hybrid_eval_perf_1cmpt <- function(route = "bolus",
                                    nca_all_ka,
                                    nca_all_cl,
                                    nca_all_vd,
+                                   ncores = 2,
                                    verbose=TRUE) {
   # Source labels
   all_sources <-
@@ -423,7 +427,8 @@ hybrid_eval_perf_1cmpt <- function(route = "bolus",
                               as.numeric(row[["ka_value"]]),
                               as.numeric(row[["cl_value"]]),
                               as.numeric(row[["vd_value"]]),
-                              route)
+                              route,
+                              ncores)
 
       p(sprintf("Evaluating combination %d", i))
 

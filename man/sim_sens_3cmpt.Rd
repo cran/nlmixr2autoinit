@@ -16,6 +16,7 @@ sim_sens_3cmpt(
   sim_cl = list(mode = "manual", values = NULL),
   sim_ka = list(mode = "manual", values = NULL),
   route = c("iv", "oral"),
+  ncores = 2,
   verbose = TRUE
 )
 }
@@ -68,6 +69,9 @@ sim_sens_3cmpt(
 
 \item{route}{Dosing route, either "iv" or "oral". Default is "iv".}
 
+\item{ncores}{Number of cores to use for parallelization, passed to
+\code{rxControl()}. Default is 2.}
+
 \item{verbose}{Logical (default = TRUE).
 Controls whether progress information is displayed during parameter sweeping.
 When TRUE, a dynamic progress bar is shown using the \code{progressr} package to
@@ -92,7 +96,7 @@ manually or derived automatically.
 \examples{
 \donttest{
 out <- sim_sens_3cmpt(
-  dat = Bolus_2CPT,
+  dat = Bolus_2CPT[Bolus_2CPT$ID<6,],
   sim_cl = list(mode = "manual", values = 4),
   sim_vc = list(mode = "manual", values = 50),
   sim_vp = list(mode = "auto"),

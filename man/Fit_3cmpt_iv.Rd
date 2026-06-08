@@ -14,6 +14,7 @@ Fit_3cmpt_iv(
   input.q3cmpt,
   input.q23cmpt,
   input.add,
+  ncores = 2,
   return.pred.only = FALSE,
   ...
 )
@@ -38,6 +39,9 @@ Fit_3cmpt_iv(
 
 \item{input.add}{Initial estimate of the additive residual error.}
 
+\item{ncores}{Number of cores to use for parallelization, passed to
+\code{rxControl()}. Default is 2.}
+
 \item{return.pred.only}{Logical; if \code{TRUE}, returns a data frame with
 only predicted concentrations (\code{cp}) for all observations in the input data.}
 
@@ -58,10 +62,10 @@ only predicted concentrations to support efficient simulation workflows.
 \examples{
 \donttest{
 dat <- Bolus_2CPT
-# Fit using 'nls'
+# Run simulation
 Fit_3cmpt_iv(
   data = dat,
-  est.method = "nls",
+  est.method = "rxSolve",
   input.cl = 4,
   input.vc3cmpt = 70,
   input.vp3cmpt = 35,

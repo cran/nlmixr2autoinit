@@ -2,7 +2,7 @@ Type: Package
 Package: nlmixr2autoinit
 Title: Automatic Generation of Initial Estimates for Population
         Pharmacokinetic Modeling
-Version: 1.0.0
+Version: 1.0.1
 Authors@R: c(person("Zhonghui","Huang", role = c("aut", "cre"), email = "huangzhonghui22@gmail.com"),
    person("Joseph", "Standing", role = "ctb", email = "j.standing@ucl.ac.uk"),
    person("Matthew", "Fidler", role = "ctb", email = "matthew.fidler@gmail.com"),
@@ -17,7 +17,8 @@ Description: Provides automated methods for generating initial parameter estimat
     Huang Z, Fidler M, Lan M, Cheng IL, Kloprogge F, Standing JF (2025) 
     <doi:10.1007/s10928-025-10000-z>.
 License: GPL (>= 3)
-URL: https://github.com/ucl-pharmacometrics/nlmixr2autoinit
+URL: https://ucl-pharmacometrics.github.io/nlmixr2autoinit/,
+        https://github.com/ucl-pharmacometrics/nlmixr2autoinit
 BugReports: https://github.com/ucl-pharmacometrics/nlmixr2autoinit/issues
 Depends: nlmixr2data, R (>= 4.0)
 Imports: nlmixr2, nlmixr2est, rxode2, dplyr, tidyr, crayon, purrr,
@@ -25,12 +26,12 @@ Imports: nlmixr2, nlmixr2est, rxode2, dplyr, tidyr, crayon, purrr,
 Encoding: UTF-8
 Language: en-US
 NeedsCompilation: no
-RoxygenNote: 7.3.1
-Packaged: 2025-11-11 04:05:53 UTC; zhonghuihuang
+Config/roxygen2/version: 8.0.0
+Packaged: 2026-06-08 18:37:55 UTC; huang
 Author: Zhonghui Huang [aut, cre],
   Joseph Standing [ctb],
   Matthew Fidler [ctb],
   Frank Kloprogge [ctb]
 Maintainer: Zhonghui Huang <huangzhonghui22@gmail.com>
 Repository: CRAN
-Date/Publication: 2025-11-13 21:10:02 UTC
+Date/Publication: 2026-06-08 20:10:11 UTC

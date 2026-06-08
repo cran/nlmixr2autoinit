@@ -12,6 +12,7 @@ Fit_2cmpt_iv(
   input.vp2cmpt,
   input.q2cmpt,
   input.add,
+  ncores = 2,
   return.pred.only = FALSE,
   ...
 )
@@ -31,6 +32,9 @@ Fit_2cmpt_iv(
 \item{input.q2cmpt}{Initial estimate of inter-compartmental clearance (Q).}
 
 \item{input.add}{Initial estimate of the additive residual error.}
+
+\item{ncores}{Number of cores to use for parallelization, passed to
+\code{rxControl()}. Default is 2.}
 
 \item{return.pred.only}{Logical; if \code{TRUE}, returns a data frame with
 only predicted concentrations (\code{cp}) for all observations in the input data.}
@@ -52,10 +56,10 @@ only predicted concentrations to support efficient simulation workflows.
 \examples{
  \donttest{
 dat <- Bolus_2CPT
-# Fit using 'nls'
+# Run simulation
 Fit_2cmpt_iv(
   data = dat,
-  est.method = "nls",
+  est.method = "rxSolve",
   input.cl = 4,
   input.vc2cmpt = 70,
   input.vp2cmpt = 40,

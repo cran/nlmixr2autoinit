@@ -13,6 +13,7 @@ Fit_2cmpt_oral(
   input.vp2cmpt,
   input.q2cmpt,
   input.add,
+  ncores = 2,
   return.pred.only = FALSE,
   ...
 )
@@ -35,6 +36,9 @@ Fit_2cmpt_oral(
 
 \item{input.add}{Initial estimate of the additive residual error.}
 
+\item{ncores}{Number of cores to use for parallelization, passed to
+\code{rxControl()}. Default is 2.}
+
 \item{return.pred.only}{Logical; if \code{TRUE}, returns a data frame with
 only predicted concentrations (\code{cp}) for all observations in the input data.}
 
@@ -54,19 +58,8 @@ returns only predicted concentrations to support simulation workflows.
 }
 \examples{
 \donttest{
-dat <- Oral_2CPT
-# Fit using 'nls'
-Fit_2cmpt_oral(
-  data = dat,
-  est.method = "nls",
-  input.ka = 1,
-  input.cl = 4,
-  input.vc2cmpt = 70,
-  input.vp2cmpt = 40,
-  input.q2cmpt = 10,
-  input.add = 10
-)
-# Return only predicted concentrations
+dat <- Oral_2CPT[Oral_2CPT$ID<11,]
+# Run simulation
 Fit_2cmpt_oral(
   data = dat,
   est.method = "rxSolve",
@@ -74,9 +67,8 @@ Fit_2cmpt_oral(
   input.cl = 4,
   input.vc2cmpt = 70,
   input.vp2cmpt = 40,
-  input.q2cmpt = 4,
-  input.add = 10,
-  return.pred.only = TRUE
+  input.q2cmpt = 10,
+  input.add = 10
 )
 }
 }

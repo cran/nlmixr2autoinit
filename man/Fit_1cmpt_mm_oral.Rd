@@ -12,6 +12,7 @@ Fit_1cmpt_mm_oral(
   input.km,
   input.vd,
   input.add,
+  ncores = 2,
   return.pred.only = FALSE,
   ...
 )
@@ -31,6 +32,9 @@ Fit_1cmpt_mm_oral(
 \item{input.vd}{Initial estimate of the volume of distribution (V).}
 
 \item{input.add}{Initial estimate of the additive residual error.}
+
+\item{ncores}{Number of cores to use for parallelization, passed to
+\code{rxControl()}. Default is 2.}
 
 \item{return.pred.only}{Logical; if \code{TRUE}, returns a data frame with
 only predicted concentrations (\code{cp}) for all observations in the input data.}
@@ -52,10 +56,10 @@ returns only predicted concentrations to reduce memory use in simulation workflo
 \examples{
  \donttest{
 dat <- Oral_1CPTMM
-# Fit using 'nls'
+# Run simulation
 Fit_1cmpt_mm_oral(
   data = dat,
-  est.method = "nls",
+  est.method = "rxSolve",
   input.ka = 1,
   input.vmax = 1000,
   input.km = 250,

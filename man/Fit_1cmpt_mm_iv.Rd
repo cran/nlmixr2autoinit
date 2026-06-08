@@ -11,6 +11,7 @@ Fit_1cmpt_mm_iv(
   input.km,
   input.vd,
   input.add,
+  ncores = 2,
   return.pred.only = FALSE,
   ...
 )
@@ -28,6 +29,9 @@ Fit_1cmpt_mm_iv(
 \item{input.vd}{Initial estimate of the volume of distribution (V).}
 
 \item{input.add}{Initial estimate of the additive residual error.}
+
+\item{ncores}{Number of cores to use for parallelization, passed to
+\code{rxControl()}. Default is 2.}
 
 \item{return.pred.only}{Logical; if \code{TRUE}, returns a data frame with
 only predicted concentrations (\code{cp}) for all observations in the input data.}
@@ -49,10 +53,10 @@ returns only predicted concentrations to reduce memory use in simulation workflo
 \examples{
  \donttest{
 dat <- Bolus_1CPTMM
-# Fit using 'nls'
+# Run simulation
 Fit_1cmpt_mm_iv(
   data = dat,
-  est.method = "nls",
+  est.method = "rxSolve",
   input.vmax = 1000,
   input.km = 250,
   input.vd = 70,

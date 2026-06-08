@@ -10,6 +10,7 @@ Fit_1cmpt_iv(
   input.cl,
   input.vd,
   input.add,
+  ncores = 2,
   return.pred.only = FALSE,
   ...
 )
@@ -25,6 +26,9 @@ Fit_1cmpt_iv(
 \item{input.vd}{Initial estimate of volume of distribution (V).}
 
 \item{input.add}{Initial estimate of the additive residual error.}
+
+\item{ncores}{Number of cores to use for parallelization, passed to
+\code{rxControl()}. Default is 2.}
 
 \item{return.pred.only}{Logical; if \code{TRUE}, returns a data frame with
 only predicted concentrations (\code{cp}) for all observations in the input data.}
@@ -46,10 +50,10 @@ only predicted concentrations to support efficient simulation workflows.
 \examples{
  \donttest{
 dat <- Bolus_1CPT
-# Fit using 'nls' with default control
+# Run simulation
 Fit_1cmpt_iv(
   data = dat,
-  est.method = "nls",
+  est.method = "rxSolve",
   input.cl = 4,
   input.vd = 70,
   input.add = 1
